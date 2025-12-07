@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		81A41C062EE606A500B02138 /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 81A41C052EE606A500B02138 /* FirebaseStorage */; };
+		81A41C082EE606AD00B02138 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 81A41C072EE606AD00B02138 /* FirebaseFirestore */; };
+		81A41C0A2EE606B600B02138 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 81A41C092EE606B600B02138 /* FirebaseAuth */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		81A41BEB2EE5F40B00B02138 /* AkilliKampus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AkilliKampus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				81A41C062EE606A500B02138 /* FirebaseStorage in Frameworks */,
+				81A41C0A2EE606B600B02138 /* FirebaseAuth in Frameworks */,
+				81A41C082EE606AD00B02138 /* FirebaseFirestore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +42,7 @@
 			isa = PBXGroup;
 			children = (
 				81A41BED2EE5F40B00B02138 /* AkilliKampus */,
+				81A41C042EE606A500B02138 /* Frameworks */,
 				81A41BEC2EE5F40B00B02138 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +53,13 @@
 				81A41BEB2EE5F40B00B02138 /* AkilliKampus.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		81A41C042EE606A500B02138 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -65,6 +82,9 @@
 			);
 			name = AkilliKampus;
 			packageProductDependencies = (
+				81A41C052EE606A500B02138 /* FirebaseStorage */,
+				81A41C072EE606AD00B02138 /* FirebaseFirestore */,
+				81A41C092EE606B600B02138 /* FirebaseAuth */,
 			);
 			productName = AkilliKampus;
 			productReference = 81A41BEB2EE5F40B00B02138 /* AkilliKampus.app */;
@@ -94,6 +114,9 @@
 			);
 			mainGroup = 81A41BE22EE5F40B00B02138;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				81A41BFB2EE605E400B02138 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 81A41BEC2EE5F40B00B02138 /* Products */;
 			projectDirPath = "";
@@ -320,6 +343,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		81A41BFB2EE605E400B02138 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		81A41C052EE606A500B02138 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81A41BFB2EE605E400B02138 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		81A41C072EE606AD00B02138 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81A41BFB2EE605E400B02138 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		81A41C092EE606B600B02138 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 81A41BFB2EE605E400B02138 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 81A41BE32EE5F40B00B02138 /* Project object */;
 }
