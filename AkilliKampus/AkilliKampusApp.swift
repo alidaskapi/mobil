@@ -6,25 +6,43 @@
 //
 
 import SwiftUI
-import FirebaseCore // 1. Firebase kütüphanesini ekliyoruz
+import FirebaseCore
+import FirebaseAuth // Auth kütüphanesini ekledik
 
-// 2. AppDelegate sınıfı ile Firebase'i başlatıyoruz
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
-    FirebaseApp.configure() // Başlatma komutu
+    FirebaseApp.configure()
     return true
   }
 }
 
 @main
 struct AkilliKampusApp: App {
-    // 3. AppDelegate'i SwiftUI yaşam döngüsüne bağlıyoruz
     @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
-
+    
+    // Kullanıcının giriş durumunu takip eden değişken
+    @State private var isUserLoggedIn = false
+    
     var body: some Scene {
         WindowGroup {
-            LoginView()
+            if isUserLoggedIn {
+                // Giriş yapıldıysa -> ANA SAYFA
+                MainTabView()
+            } else {
+                // Giriş yapılmadıysa -> LOGIN EKRANI
+                LoginView()
+                    .onAppear {
+                        // Uygulama açılınca Firebase'e soruyoruz: "İçeride kimse var mı?"
+                        Auth.auth().addStateDidChangeListener { auth, user in
+                            if user != nil {
+                                isUserLoggedIn = true // Evet, kullanıcı var
+                            } else {
+                                isUserLoggedIn = false // Hayır, kimse yok
+                            }
+                        }
+                    }
+            }
         }
     }
 }
