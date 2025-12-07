@@ -34,7 +34,7 @@ struct AkilliKampusApp: App {
                 LoginView()
                     .onAppear {
                         // Uygulama açılınca Firebase'e soruyoruz: "İçeride kimse var mı?"
-                        Auth.auth().addStateDidChangeListener { auth, user in
+                        _ = Auth.auth().addStateDidChangeListener { auth, user in
                             if user != nil {
                                 isUserLoggedIn = true // Evet, kullanıcı var
                             } else {

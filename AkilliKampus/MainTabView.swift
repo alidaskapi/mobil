@@ -1,19 +1,57 @@
-//
-//  MainTabView.swift
-//  AkilliKampus
-//
-//  Created by Serdar on 7.12.2025.
-//
-
 import SwiftUI
 
 struct MainTabView: View {
+    // Veri çekici sınıfı buraya bağlıyoruz
+    @StateObject var viewModel = IncidentViewModel()
+    
     var body: some View {
         TabView {
             // 1. Sekme: Ana Sayfa (Akış)
             NavigationStack {
-                Text("Bildirim Listesi Burada Olacak")
-                    .navigationTitle("Kampüs Akışı")
+                List(viewModel.incidents) { incident in
+                    // Liste Satır Tasarımı
+                    HStack(alignment: .top) {
+                        // Sol Taraf: İkon
+                        Image(systemName: viewModel.getIconName(for: incident.tur))
+                            .resizable()
+                            .frame(width: 30, height: 30)
+                            .foregroundColor(.blue)
+                            .padding(.trailing, 5)
+                        
+                        // Orta Kısım: Başlık ve Açıklama
+                        VStack(alignment: .leading, spacing: 5) {
+                            Text(incident.baslik)
+                                .font(.headline)
+                            
+                            Text(incident.aciklama)
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
+                                .lineLimit(2) // Çok uzunsa 2 satırda kes
+                            
+                            // Alt Bilgi: Tarih
+                            Text(incident.tarih.formatted(date: .abbreviated, time: .shortened))
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                        }
+                        
+                        Spacer()
+                        
+                        // Sağ Taraf: Durum Bilgisi
+                        Text(incident.durum)
+                            .font(.caption)
+                            .bold()
+                            .padding(6)
+                            .background(Color(viewModel.getColor(for: incident.durum) == "red" ? .red : (viewModel.getColor(for: incident.durum) == "green" ? .green : .orange)).opacity(0.2))
+                            .foregroundColor(Color(viewModel.getColor(for: incident.durum) == "red" ? .red : (viewModel.getColor(for: incident.durum) == "green" ? .green : .orange)))
+                            .cornerRadius(5)
+                    }
+                    .padding(.vertical, 5)
+                }
+                .navigationTitle("Kampüs Akışı")
+                .onAppear {
+                    // Sayfa açılınca verileri çek
+                    viewModel.fetchData()
+                }
             }
             .tabItem {
                 Label("Akış", systemImage: "list.bullet.rectangle.portrait")
@@ -28,27 +66,25 @@ struct MainTabView: View {
                 Label("Harita", systemImage: "map")
             }
             
-            // MainTabView.swift içinde 3. Sekmeyi bulun ve şöyle değiştirin:
-
             // 3. Sekme: Bildirim Ekle
-            AddIncidentView() // Direkt yeni yaptığımız sayfayı buraya koyduk
+            AddIncidentView()
                 .tabItem {
                     Label("Ekle", systemImage: "plus.circle.fill")
                 }
             
             // 4. Sekme: Profil
             NavigationStack {
-                ProfileView() // Aşağıda tanımladığımız küçük yapı
+                ProfileView()
             }
             .tabItem {
                 Label("Profil", systemImage: "person.circle")
             }
         }
-        .tint(.blue) // Seçili sekme rengi
+        .tint(.blue)
     }
 }
 
-// Profil için geçici ekran (Çıkış butonunu denemek için)
+// Profil için geçici ekran
 struct ProfileView: View {
     var body: some View {
         VStack {
@@ -61,10 +97,8 @@ struct ProfileView: View {
                 .font(.title2)
                 .padding()
             
-            // Çıkış Yap Butonu (İşlevi sonra yazılacak)
             Button(action: {
-                // Buraya çıkış kodu gelecek
-                print("Çıkışa basıldı")
+                // Çıkış kodu eklenecek
             }) {
                 Text("Çıkış Yap")
                     .foregroundColor(.white)
